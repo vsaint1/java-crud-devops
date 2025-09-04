@@ -20,11 +20,12 @@ target/
 *.ipr
 ## Terraform ###
 .terraform/
-*.hcl
 *.tfstate
+*.tfstate.backup
+*.tfvars
+*.pem
 
 db_data/
-
 .env
 
 ### NetBeans ###
