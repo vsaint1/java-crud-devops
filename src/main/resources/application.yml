@@ -1,0 +1,25 @@
+spring:
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+  application:
+    name: learn_devops
+  jpa:
+    generate-ddl: false
+    database: postgresql
+    show-sql: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        generate_statistics: true
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  config:
+    import:
+      - optional:file:.env[.properties]
+  threads:
+    virtual:
+      enabled: true
