@@ -9,7 +9,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "tb_products")
-public class Product  implements Serializable {
+public class Product implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @Id
@@ -35,42 +35,75 @@ public class Product  implements Serializable {
     public Product() {
     }
 
-    public Product(UUID id, String name, String imageUrl, String sku, String description, BigDecimal price, Integer stockQuantity) {
+    public Product(UUID id, String name, String imageUrl, String description, BigDecimal price, Integer stockQuantity) {
         this.id = id;
         this.name = name;
         this.imageUrl = imageUrl;
-        this.sku = sku;
         this.description = description;
         this.price = price;
         this.stockQuantity = stockQuantity;
+    }
+
+
+
+    public void generateSku() {
+        this.sku = UUID.randomUUID().toString().replace("-", "").substring(0, 8).toUpperCase();
     }
 
     public UUID getId() {
         return id;
     }
 
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
     public String getName() {
         return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public String getImageUrl() {
         return imageUrl;
     }
 
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
+
     public String getSku() {
         return sku;
+    }
+
+    public void setSku(String sku) {
+        this.sku = sku;
     }
 
     public String getDescription() {
         return description;
     }
 
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
     public BigDecimal getPrice() {
         return price;
     }
 
+    public void setPrice(BigDecimal price) {
+        this.price = price;
+    }
+
     public Integer getStockQuantity() {
         return stockQuantity;
+    }
+
+    public void setStockQuantity(Integer stockQuantity) {
+        this.stockQuantity = stockQuantity;
     }
 
     public LocalDateTime getCreatedAt() {
